@@ -1,4 +1,4 @@
-package com.example.paymentapphugin
+package com.example.paymentapphugin.Presentation.payment.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row

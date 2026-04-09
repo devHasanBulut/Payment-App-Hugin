@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- RegistryApp servisine erişebilmek için -->
     <queries>
         <package android:name="com.example.registryapphugin" />
@@ -17,7 +19,7 @@
 
         <!-- RegistryApp tarafından başlatılabilmesi için exported true -->
         <activity
-            android:name=".MainActivity"
+            android:name="com.example.paymentapphugin.Presentation.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
