@@ -6,7 +6,7 @@ import java.io.*
 import java.net.Socket
 
 object PaymentSocketManager {
-    private const val SERVER_IP = "10.0.2.2" // Bilgisayarın yerel IP'si (Emülatör için bu sabittir)
+    private const val SERVER_IP = "192.168.1.124" // Gerçek cihaz testi için Mac'in yerel IP'si
     private const val SERVER_PORT = 5000
 
     suspend fun sendPaymentRequest(message: String): String {
