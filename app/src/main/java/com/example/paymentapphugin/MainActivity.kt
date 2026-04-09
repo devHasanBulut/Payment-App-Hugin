@@ -1,5 +1,6 @@
 package com.example.paymentapphugin
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
@@ -13,11 +14,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
+    @SuppressLint("DefaultLocale")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // RegistryApp'ten gelen verileri yakala
-        val amount = intent.getDoubleExtra("AMOUNT", 0.0)
+        intent.extras?.keySet()?.forEach { key ->
+            println("PaymentApp Intent LOG: Key=$key, Value=${intent.extras?.get(key)}")
+        }
+
+        val amount = intent.getDoubleExtra("PRICE", 0.0)
+
+        // 2. String
+        val productName = intent.getStringExtra("PRODUCT_NAME") ?: "Bilinmiyor"
+
+        // 3. Int
+        val productId = intent.getIntExtra("PRODUCT_ID", -1)
+
+        // 4. Int (RegistryDomainModel'de Int olduğu için getIntExtra!)
+        val vatRate = intent.getIntExtra("VAT_RATE", 0)
+
+        // 5. Int
         val registryId = intent.getIntExtra("REGISTRY_ID", -1)
 
         setContent {
@@ -30,8 +46,27 @@ class MainActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(text = "ÖDEME EKRANI", fontSize = 24.sp, modifier = Modifier.padding(16.dp))
-                    Text(text = "Tutar: $amount TL", fontSize = 20.sp)
+
+                    Text(
+                        text = "Payment Details",
+                        style = MaterialTheme.typography.headlineSmall,
+                        modifier = Modifier.padding(bottom = 16.dp)
+                    )
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        elevation = CardDefaults.cardElevation(4.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            SummaryRow(label = "Product ID:", value = productId.toString())
+                            SummaryRow(label = "Product Name:", value = productName)
+                            SummaryRow(label = "Price:", value = String.format("%.2f TL", amount))
+                            SummaryRow(label = "VAT Rate:", value = "%$vatRate")
+                        }
+                    }
+
                     Spacer(modifier = Modifier.height(32.dp))
 
                     Button(
