@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Parse Request
+
         val amount = intent.getDoubleExtra("PRICE", 0.0)
         val productName = intent.getStringExtra("PRODUCT_NAME") ?: "Bilinmiyor"
         val productId = intent.getIntExtra("PRODUCT_ID", -1)

@@ -16,10 +16,10 @@ object PaymentSocketManager {
                 val out = PrintWriter(BufferedWriter(OutputStreamWriter(socket.getOutputStream())), true)
                 val input = BufferedReader(InputStreamReader(socket.getInputStream()))
 
-                // Mesajı gönder
+
                 out.println(message)
 
-                // Server'dan cevabı bekle (RESULT:SUCCESS gelmeli)
+
                 val response = input.readLine()
 
                 socket.close()
