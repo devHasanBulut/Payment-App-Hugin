@@ -1,3 +1,5 @@
+@file:Suppress("ktlint:standard:no-wildcard-imports")
+
 package com.example.paymentapphugin.data.remote
 
 import kotlinx.coroutines.Dispatchers
@@ -6,19 +8,17 @@ import java.io.*
 import java.net.Socket
 
 object PaymentSocketManager {
-    private const val SERVER_IP = "192.168.1.124" // Gerçek cihaz testi için Mac'in yerel IP'si
+    private const val SERVER_IP = "192.168.50.135"
     private const val SERVER_PORT = 5000
 
-    suspend fun sendPaymentRequest(message: String): String {
-        return withContext(Dispatchers.IO) {
+    suspend fun sendPaymentRequest(message: String): String =
+        withContext(Dispatchers.IO) {
             try {
                 val socket = Socket(SERVER_IP, SERVER_PORT)
                 val out = PrintWriter(BufferedWriter(OutputStreamWriter(socket.getOutputStream())), true)
                 val input = BufferedReader(InputStreamReader(socket.getInputStream()))
 
-
                 out.println(message)
-
 
                 val response = input.readLine()
 
@@ -29,5 +29,4 @@ object PaymentSocketManager {
                 "CONNECTION_FAILED"
             }
         }
-    }
 }

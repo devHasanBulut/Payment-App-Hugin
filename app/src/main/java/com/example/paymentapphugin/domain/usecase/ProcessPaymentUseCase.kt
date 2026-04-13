@@ -4,9 +4,9 @@ import com.example.paymentapphugin.domain.model.PaymentAppRequest
 import com.example.paymentapphugin.domain.repository.PaymentAppRepository
 
 class ProcessPaymentUseCase(
-    private val repository: PaymentAppRepository
+    private val repository: PaymentAppRepository,
 ) {
-    suspend fun processCashPayment(request: PaymentAppRequest) {
+    fun processCashPayment(request: PaymentAppRequest) {
         repository.sendResultToRegistry(status = 1, paymentType = 11, registryId = request.registryId)
     }
 
@@ -21,7 +21,10 @@ class ProcessPaymentUseCase(
     }
 
     suspend fun processQrPayment(request: PaymentAppRequest) {
-        val qrContent = "product id=${request.productId}, product name=${request.productName}, price=${request.price}, vat rate=${request.vatRate}"
+        val qrContent =
+            "product id=${request.productId}, " +
+                "product name=${request.productName}, " +
+                "price=${request.price}, vat rate=${request.vatRate}"
         val response = repository.sendSocketPaymentRequest("type=qrcode,$qrContent")
 
         if (response.contains("00")) {
@@ -31,7 +34,7 @@ class ProcessPaymentUseCase(
         }
     }
 
-    suspend fun cancelPayment(registryId: Int) {
+    fun cancelPayment(registryId: Int) {
         repository.sendResultToRegistry(status = 99, paymentType = 0, registryId = registryId)
     }
 }

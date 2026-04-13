@@ -1,4 +1,4 @@
-package com.example.paymentapphugin.Presentation.payment.components
+package com.example.paymentapphugin.presentation.payment.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -9,11 +9,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+@Suppress("ktlint:standard:function-naming")
 @Composable
-fun SummaryRow(label: String, value: String) {
+fun SummaryRow(
+    label: String,
+    value: String,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(text = label, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
         Text(text = value)
