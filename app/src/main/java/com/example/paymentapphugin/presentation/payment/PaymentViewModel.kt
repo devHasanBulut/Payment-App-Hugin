@@ -1,4 +1,4 @@
-package com.example.paymentapphugin.Presentation.payment
+package com.example.paymentapphugin.presentation.payment
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,9 +10,8 @@ import kotlinx.coroutines.launch
 
 class PaymentViewModel(
     private val processPaymentUseCase: ProcessPaymentUseCase,
-    private val initialRequest: PaymentAppRequest
+    private val initialRequest: PaymentAppRequest,
 ) : ViewModel() {
-
     private val _paymentConcluded = MutableSharedFlow<Unit>()
     val paymentConcluded = _paymentConcluded.asSharedFlow()
 

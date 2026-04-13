@@ -1,20 +1,19 @@
-package com.example.paymentapphugin.Presentation
+package com.example.paymentapphugin.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.lifecycle.ViewModelProvider
-import com.example.paymentapphugin.Presentation.common.AppViewModelFactory
-import com.example.paymentapphugin.Presentation.payment.PaymentScreen
-import com.example.paymentapphugin.Presentation.payment.PaymentViewModel
 import com.example.paymentapphugin.data.repository.PaymentAppRepositoryImpl
 import com.example.paymentapphugin.domain.model.PaymentAppRequest
 import com.example.paymentapphugin.domain.usecase.ProcessPaymentUseCase
+import com.example.paymentapphugin.presentation.common.AppViewModelFactory
+import com.example.paymentapphugin.presentation.payment.PaymentScreen
+import com.example.paymentapphugin.presentation.payment.PaymentViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
 
         val amount = intent.getDoubleExtra("PRICE", 0.0)
         val productName = intent.getStringExtra("PRODUCT_NAME") ?: "Bilinmiyor"
@@ -22,13 +21,14 @@ class MainActivity : ComponentActivity() {
         val vatRate = intent.getIntExtra("VAT_RATE", 0)
         val registryId = intent.getIntExtra("REGISTRY_ID", -1)
 
-        val request = PaymentAppRequest(
-            productId = productId,
-            productName = productName,
-            price = amount,
-            vatRate = vatRate,
-            registryId = registryId
-        )
+        val request =
+            PaymentAppRequest(
+                productId = productId,
+                productName = productName,
+                price = amount,
+                vatRate = vatRate,
+                registryId = registryId,
+            )
 
         // Manual DI
         val repository = PaymentAppRepositoryImpl(applicationContext)
@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
                 viewModel = viewModel,
                 onPaymentConcluded = {
                     finish()
-                }
+                },
             )
         }
     }

@@ -5,5 +5,5 @@ data class PaymentAppRequest(
     val productName: String,
     val price: Double,
     val vatRate: Int,
-    val registryId: Int
+    val registryId: Int,
 )

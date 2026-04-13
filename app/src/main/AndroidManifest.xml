@@ -19,7 +19,7 @@
 
         <!-- RegistryApp tarafından başlatılabilmesi için exported true -->
         <activity
-            android:name="com.example.paymentapphugin.Presentation.MainActivity"
+            android:name="com.example.paymentapphugin.presentation.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
